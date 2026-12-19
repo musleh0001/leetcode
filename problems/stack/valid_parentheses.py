@@ -9,7 +9,7 @@ class Solution:
         2. Open brackets must be closed in the correct order.
         3. Every close bracket has a corresponding open bracket of the same type.
         """
-        
+
         stack = []
 
         pairs = {
@@ -21,7 +21,7 @@ class Solution:
         for char in s:
             if char in pairs:
                 if not stack or stack[-1] != pairs[char]:
-                    return False 
+                    return False
                 stack.pop()
             else:
                 stack.append(char)
