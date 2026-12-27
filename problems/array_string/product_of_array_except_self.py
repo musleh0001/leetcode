@@ -12,16 +12,16 @@ class Solution:
         """
 
         n = len(nums)
-        res = [1] * n
+        answer = [1] * n 
+        prefix = suffix = 1
 
-        prefix = 1
-        for i in range(n):
-            res[i] = prefix
-            prefix *= nums[i]
+        for left in range(n):
+            right = n - 1 - left
 
-        suffix = 1
-        for i in range(n - 1, -1, -1):
-            res[i] *= suffix
-            suffix *= nums[i]
+            answer[left] *= prefix 
+            prefix *= nums[left]
 
-        return res
+            answer[right] *= suffix 
+            suffix *= nums[right]
+
+        return answer 
