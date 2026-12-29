@@ -10,11 +10,11 @@ class Solution:
         Space Complexity: O(1)
         """
 
-        k = 0
+        write = 0
 
-        for i in range(len(nums)):
-            if nums[i] != val:
-                nums[k] = nums[i]
-                k += 1
+        for read in range(len(nums)):
+            if nums[read] != val:
+                nums[write] = nums[read]
+                write += 1
 
-        return k
+        return write
